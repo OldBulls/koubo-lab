@@ -1,4 +1,18 @@
-# 口播工坊 · Koubo Studio
+<div align="center">
+  <h1>口播工坊 · Koubo Studio</h1>
+  <p><b>把一堆文案，变成能直接发九个平台的短视频</b><br>
+  <sub>配音 · 逐词字幕 · 镜头编排 · 卡片动效 · 混音 · 封面 · 发布包，全程代码生成</sub></p>
+</div>
+
+<p align="center">
+  <a href="#安装"><img alt="快速开始" src="https://img.shields.io/badge/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B-%E4%B8%89%E6%AD%A5-5663DC?style=flat-square"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-14161A?style=flat-square"></a>
+  <img alt="Python" src="https://img.shields.io/badge/Python-%E2%89%A5%203.11-4B5563?style=flat-square">
+  <img alt="FFmpeg" src="https://img.shields.io/badge/FFmpeg-%E5%BF%85%E8%A3%85-D45044?style=flat-square">
+  <img alt="Platform" src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows%20WSL-6E7681?style=flat-square">
+</p>
+
+---
 
 > 把一堆文案，变成能直接发九个平台的短视频 —— 配音、字幕、画面、封面、标题、发布包，全程代码生成，不用视频模型。
 
@@ -16,6 +30,71 @@
 > **帮我装口播工坊：把 https://github.com/OldBulls/koubo-lab 装进你的技能目录，然后按它的 README 带我把环境配好（Python、ffmpeg），最后拿示例稿试做一条短视频给我看。**
 
 它会自动完成：装 Skill → 检查 Python / ffmpeg / Chrome → 建 venv 装依赖 → 跑 `doctor` 自检 → 用 `examples/01-koubo.txt` 试出一条成片 → 告诉你成片、封面和发布包在哪。
+
+> 不想用一句话？往下看[给 AI Agent 的说明](#给-ai-agent-的说明读完你就能帮用户装好)（写给 Agent 的执行手册）或[安装](#安装)（手动步骤）。
+
+---
+
+## 给 AI Agent 的说明（读完你就能帮用户装好）
+
+> 这一节是写给**读这个 README 的 AI** 的。用户可能只是把仓库地址丢给你，你要主动把环境配起来，最后给他做出第一条成片。
+
+**你的任务**：按顺序装好，只在「需要用户决定」的地方停一下。
+
+**执行顺序**
+
+1. **探环境**：确认用户在哪个 Agent 里（DeepSeek Harness / Claude Code / Codex / agy / OpenCode）、技能目录在哪，并检查 `python3 --version`（需 ≥ 3.11）、`ffmpeg -version`、Chrome 是否存在；`node` 只在用户要用 Remotion 动效引擎时才需要。
+2. **装本仓库**：`git clone` 到用户自己的项目目录（**不要**把整个仓库克隆进技能目录——用户说的「装进技能目录」指的是下一步那个 Skill），再按「安装」一节建 `.venv` 并装卸依赖。
+3. **装 Skill**：把仓库里的 `skills/koubo-video/` 复制进用户的技能目录，Agent 才能一句「做条口播视频」就触发。
+4. **自检**：跑 `./.venv/bin/python -m koubo.cli doctor`，8 个模块全绿才算装好。
+5. **试出一条**：用 `examples/01-koubo.txt` 跑一条短样片，把成片、封面、发布包的路径给用户看。
+6. **问用户下一步**：要不要换自己的声音、要不要接 LLM 增强、要不要装 Remotion 顺滑动效——**只装他点头的**。
+7. **最后告诉用户**：他怎么用一句话出片、产物在哪个目录、哪一步必须他自己点。
+
+**禁止事项**
+
+- 不自动装任何**付费/需订阅**的工具，也不代替用户开通；
+- 不替用户点「发布 / 发表」按钮，只把草稿和发布包备好；
+- 不下载、不随包分发**版权不明**的字体与音乐（MiSans 许可禁止再分发；BGM 已从仓库移除，缺了就跑 `bgmgen` 或自备 CC0 曲目）；
+- 改用户既有文件前先读一遍，删改前确认绝对路径；
+- 不把用户的私钥、Cookie、登录态写进任何会公开的内容。
+
+**装了什么能力（按需挑，别全装）**
+
+| 装了这个 | 你的 Bot 就多出这个能力 | 主要给谁用 |
+|---|---|---|
+| `koubo-lab` + `koubo-video`（本仓库自带） | **把文案直接做成口播成片**：配音、逐词字幕、卡点、封面、发布包 | 🎬视频剪辑 |
+| `kelip-edit` | **会做剪辑决策**：哪句该切、配什么画面、画面提前几帧 | 🎬视频剪辑 |
+| `hyperframes` | **代码渲染视频**：HTML/CSS/JS 逐帧出 mp4，不用视频模型 | 🎬视频剪辑 |
+| `remotion`（可选引擎） | **更顺的卡片动效**：30fps 连续插值，代价是慢约 2.9× | 🎬视频剪辑 |
+| `yt-dlp-watch` + `watch` | **能“看”参考片**：抽帧、抽字幕、拆竞品结构再借壳 | 📝爆款文案 |
+| `earshot` | **能“听”混音**：音量、真峰、底噪、A/B 对听 | 🎬视频剪辑 |
+
+**不装会怎样**：出片主链路（配音、字幕、画面、封面、发布包）**照样能用**；上面这些只是把「能做出来」升级成「做得更好听、更好看、更像人剪的」。
+
+---
+
+## 目录
+
+- [🚀 一句话安装（复制给 Agent 就行）](#-一句话安装复制给-agent-就行)
+- [给 AI Agent 的说明（读完你就能帮用户装好）](#给-ai-agent-的说明读完你就能帮用户装好)
+- [为什么自己做](#为什么自己做)
+- [功能总览（能干什么）](#功能总览能干什么)
+- [安装](#安装)
+- [三分钟上手](#三分钟上手)
+- [八个阶段，每一步都能单独重跑](#八个阶段每一步都能单独重跑)
+- [风格与平台](#风格与平台)
+- [卡片会动，也会“跟着嘴走”](#卡片会动也会跟着嘴走)
+- [素材库：丢进去就自动配 B-roll](#素材库丢进去就自动配-b-roll)
+- [卡片动效：两套引擎，按需选](#卡片动效两套引擎按需选)
+- [视觉：卡片重塑、镜头语法、语义配镜](#视觉卡片重塑镜头语法语义配镜)
+- [发布：填好，最后一下你点](#发布填好最后一下你点)
+- [三种用法](#三种用法)
+- [目录结构](#目录结构)
+- [用到的 Skill 与第三方组件](#用到的-skill-与第三方组件)
+- [已知边界](#已知边界)
+- [实测数据（2026-11-26，本机 M 系 12 核）](#实测数据2026-11-26本机-m-系-12-核)
+- [License](#license)
 
 ## 为什么自己做
 
@@ -138,7 +217,7 @@ plan.json                完整时间轴（字幕/镜头/卡片/音效），可�
 ```
 
 
-## 卡片会动，也会"跟着嘴走"
+## 卡片会动，也会“跟着嘴走”
 
 不引入 Remotion、不用视频模型，纯"同一张卡渲成多帧 PNG + ffmpeg 按时间切帧"：
 
@@ -212,7 +291,7 @@ export KOUBO_LLM_MODEL=deepseek-chat
 
 或者 Web 工作台里选"口播 A-roll"。给了真人/数字人视频后：按画幅居中裁切、保留人脸构图、在部分句子处自动插 B-roll 换气，字幕/卡片/混音流程完全不变。
 
-## 用自己的录音（真人口播 / 数字人原声）
+## 用自己的录音（真人口播、数字人原声）
 
 不想用 TTS？把录音丢进来，它会做三件事：**语音识别出词级时间 → 和你的稿件对齐 → 剪掉停顿和口癖**。
 
@@ -400,7 +479,7 @@ Remotion 单卡 14s，但它**只取决于卡的内容**（模板 + data + 风�
 - **分段并行**：多段同时渲染（2 路），冷渲染从 25.1s → **17.3s**。
 
 
-## 视觉：卡片重塑 + 镜头语法 + 语义配镜
+## 视觉：卡片重塑、镜头语法、语义配镜
 
 ### 卡片（20 → 26 个模板，按设计黑名单清过一遍）
 
@@ -461,7 +540,7 @@ B-roll 检索从"字面重叠"升级成"概念图谱"：台词 → 概念 → �
 
 Agent 会调 CLI、看关键帧、按你的反馈重跑某一阶段。
 
-## 目录
+## 目录结构
 
 ```
 koubo/
@@ -469,12 +548,58 @@ koubo/
   pipeline.py                  # 编排（唯一真相）
   script.py tts.py subtitles.py visuals.py render.py audio.py cards.py cover.py publish.py filler.py
   config.py models.py store.py # 配置 / 数据模型 / 项目状态
-assets/  cards/ bgm/ sfx/ bg/  # 卡片模板、音乐、音效、背景素材
+assets/
+  cards/                       # 26 个卡片模板
+  fonts/                       # 霞鹜文楷（OFL，随包；MiSans 需自备）
+  sfx/  bg/                    # 音效与背景素材
+  bgm/                         # 空目录：背景音乐需自备或 bgmgen 生成
 web/                           # 工作台前端（无构建）
 projects/                      # 所有项目产物
-skills/koubo-video/SKILL.md    # 给 Agent 用的技能说明
+skills/koubo-video/SKILL.md    # 给 Agent 用的技能说明（唯一随包 Skill）
 docs/CONTRACTS.md              # 模块契约
+remotion/                      # 可选的 Remotion 动效引擎（需 node + node_modules）
 ```
+
+## 用到的 Skill 与第三方组件
+
+本仓库**只随包自带一个 Skill**（`skills/koubo-video/`，本项目自写，MIT）。其余都是可自行安装的搭配项，各自遵守其原协议。
+
+### 本仓自带
+
+| Skill | 作用 | 性质 | 许可 |
+|---|---|---|---|
+| `koubo-video` | 让 Agent 会调本仓库出片：一句话触发、看关键帧、按反馈单步重跑 | **本项目自研** | MIT |
+
+### 运行时必需
+
+| 项目 | 用途 | 许可 |
+|---|---|---|
+| Python ≥ 3.11 | 全部生产逻辑 | PSF |
+| [FFmpeg](https://ffmpeg.org/) | 合成、混音、烧字幕、切片 | LGPL / GPL（按你装的构建） |
+| Chrome / Chromium | 封面用 HTML 排版后截图 | BSD 系（随浏览器） |
+| `edge-tts` 7.3.1 | 免费配音（无需 Key，需联网） | MIT（服务条款随微软） |
+| `Pillow` 13.0.0 | 卡片与字幕位图 | MIT-CMU |
+| `FastAPI` 0.165.0 + `uvicorn` 0.54.0 | Web 工作台 | MIT / BSD-3-Clause |
+| 霞鹜文楷 LXGW WenKai | 默认字幕与卡片字体（**随仓库分发**） | **SIL OFL 1.1** |
+
+### 可选搭配的技能（需自行安装，不随包）
+
+| Skill / 工具 | 作用 | 性质 | 许可 | 上游 |
+|---|---|---|---|---|
+| `kelip-edit` | 剪辑决策：什么时候切、配什么画面 | 第三方 | **MIT** | 见其仓库（非本项目原创） |
+| `hyperframes` | HTML/CSS/JS 逐帧渲染视频的替代落地框架 | 第三方 | **Apache-2.0** | `heygen-com/hyperframes`（须保留 LICENSE / NOTICE） |
+| `remotion` | 卡片动效的第二套引擎（`options.motion_engine="remotion"`） | 第三方框架 | **Remotion License**（个人免费，**公司商用需购买授权**） | `remotion-dev/remotion` |
+| `yt-dlp` / `yt-dlp-watch` | 拉参考片、抽字幕与元数据 | 第三方 | **Unlicense** | `yt-dlp/yt-dlp` |
+| `watch` | 抽帧 + 转写，让 Bot 真能“看”视频 | 第三方 | 见其仓库 | 见其仓库 |
+| `earshot` | 混音听测：响度、真峰、底噪、A/B | 第三方 | 见其仓库 | 见其仓库 |
+
+### 明确不随包
+
+- **MiSans 字体**：许可明确**禁止再分发**，仓库不含其文件。想要黑体观感，请自行从小米官网下载放进 `assets/fonts/`，代码会自动优先使用，缺了回退霞鹜文楷。
+- **BGM 音频**：版权来源无法确认，已从仓库移除（代码在缺 BGM 时只出人声 + 音效，不报错）。需要背景音乐用 `koubo.bgmgen` 自生成，或自备 CC0 曲目——见 [BGM 从哪找](#bgm-从哪找无版权风险)。
+- **ASR 模型权重**（`models/`，数百 MB）：首次使用时按 README 指引自行下载，不进仓库。
+
+---
 
 ## 已知边界
 
