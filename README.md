@@ -9,6 +9,14 @@
                                                                                      (9:16 / 3:4 / 16:9)
 ```
 
+## 🚀 一句话安装（复制给 Agent 就行）
+
+把下面这句直接发给你的 AI——DeepSeek Harness、Claude Code、Codex、agy 都可以：
+
+> **帮我装口播工坊：把 https://github.com/OldBulls/koubo-lab 装进你的技能目录，然后按它的 README 带我把环境配好（Python、ffmpeg），最后拿示例稿试做一条短视频给我看。**
+
+它会自动完成：装 Skill → 检查 Python / ffmpeg / Chrome → 建 venv 装依赖 → 跑 `doctor` 自检 → 用 `examples/01-koubo.txt` 试出一条成片 → 告诉你成片、封面和发布包在哪。
+
 ## 为什么自己做
 
 | | FredTalk 4.2 | Easel | 麦田 | 口播工坊 |
