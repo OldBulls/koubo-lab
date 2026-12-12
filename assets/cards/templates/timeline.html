@@ -1,0 +1,10 @@
+<div class="card tpl-timeline{{#is_h}} is-h{{/is_h}}{{#live}} is-live{{/live}}" data-tpl="timeline" data-count="{{count}}">
+  {{#kicker}}<div class="kicker tl-kicker"><span class="bar"></span><span>{{kicker}}</span></div>{{/kicker}}
+  <ol class="tl">
+{{#items}}    <li class="tl-item{{#first}} is-first{{/first}}{{#last}} is-last{{/last}}{{#cls}} {{cls}}{{/cls}}">
+      <span class="tl-time">{{time}}</span>
+      <span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span>
+      <span class="tl-text" data-wrap data-fit data-max-lines="2" data-min-size="19">{{{text_html}}}</span>
+    </li>
+{{/items}}  </ol>
+</div>

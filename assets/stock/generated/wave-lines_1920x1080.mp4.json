@@ -1,0 +1,24 @@
+{
+  "tags": [
+    "增长",
+    "趋势",
+    "流动",
+    "效率",
+    "曲线",
+    "抽象"
+  ],
+  "title": "流线 · 趋势底片",
+  "source": "generated",
+  "generator": "koubo.brollgen",
+  "theme": "wave-lines",
+  "width": 1920,
+  "height": 1080,
+  "duration": 10.0,
+  "fps": 30,
+  "loop": true,
+  "generated_at": "2026-11-27T04:04:19+08:00",
+  "field_resolution": [
+    640,
+    360
+  ]
+}

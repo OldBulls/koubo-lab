@@ -1,0 +1,18 @@
+<div class="card tpl-proscons{{#live}} is-live{{/live}}" data-tpl="proscons">
+  {{#title}}<div class="pc-title" data-wrap data-fit data-max-lines="1" data-min-size="22">{{{title_html}}}</div>{{/title}}
+  <div class="pc-grid">
+    <div class="pc-col pc-no">
+      <div class="pc-label"><span class="pc-mark" aria-hidden="true">✕</span><span>{{left_label}}</span></div>
+      <ul class="pc-list">
+{{#left_items}}        <li class="pc-item{{#cls}} {{cls}}{{/cls}}" data-wrap data-fit data-max-lines="2" data-min-size="18">{{{text_html}}}</li>
+{{/left_items}}      </ul>
+    </div>
+    <div class="pc-div" aria-hidden="true"></div>
+    <div class="pc-col pc-yes">
+      <div class="pc-label"><span class="pc-mark" aria-hidden="true">✓</span><span>{{right_label}}</span></div>
+      <ul class="pc-list">
+{{#right_items}}        <li class="pc-item{{#cls}} {{cls}}{{/cls}}" data-wrap data-fit data-max-lines="2" data-min-size="18">{{{text_html}}}</li>
+{{/right_items}}      </ul>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+<div class="card tpl-metric" data-tpl="metric">
+  {{#kicker}}<div class="kicker"><span class="bar"></span><span>{{kicker}}</span></div>{{/kicker}}
+  <div class="m-value" data-fit data-fit-w="{{fitw}}" data-min-size="52" data-max-size="{{maxsize}}">
+    <span class="m-num">{{{num_html}}}</span>{{#unit}}<span class="m-unit">{{unit}}</span>{{/unit}}
+  </div>
+  <div class="m-rule" aria-hidden="true"><span class="m-rule-ink"></span></div>
+  <div class="m-label" data-wrap data-fit data-max-lines="2" data-min-size="22">{{{label_html}}}</div>
+  {{#note}}<div class="m-note"><span class="m-note-dot" aria-hidden="true"></span><span class="m-note-text" data-wrap data-fit data-max-lines="2" data-min-size="16">{{{note_html}}}</span></div>{{/note}}
+</div>

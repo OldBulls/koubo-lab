@@ -1,0 +1,42 @@
+{
+  "name": "基础模板",
+  "positioning": "面向普通人的实用内容：先给结论，再给步骤，不做营销号",
+  "audience": {
+    "who": "25-35 岁、想解决问题但没时间研究的上班族",
+    "pain": "信息太多、术语太多，看完还得自己判断真假",
+    "want": "一句话结论 + 能照着做的步骤"
+  },
+  "voice": {
+    "persona": "懂行的朋友，不端着，也不装专家",
+    "banned_words": ["赋能", "闭环", "干货满满", "yyds", "绝绝子"],
+    "tone": "直接、短句、少形容词、不用网络黑话"
+  },
+  "platforms": {
+    "primary": "douyin",
+    "extra": ["xiaohongshu", "shipinhao"],
+    "aspect_pref": "9:16"
+  },
+  "style": {
+    "style_key": "knowledge",
+    "card_bias": ["keypoint", "checklist", "steps", "number-hero"],
+    "bgm_mood": "calm",
+    "shot_pace": 1.0
+  },
+  "guardrails": [
+    "不做绝对化承诺（不写最/第一/永久/百分百）",
+    "不写价格诱导和倒计时催单",
+    "提到竞品只讲可核实的事实",
+    "不编造数据、案例和用户评价"
+  ],
+  "title_formula": [
+    "{痛点}？{结论}",
+    "{数字}个{对象}，先看这条",
+    "{对象}别再{错误做法}，{正确做法}就{数字}步"
+  ],
+  "tags": ["干货分享", "效率工具"],
+  "memory": {
+    "worked": [],
+    "failed": [],
+    "updated_at": null
+  }
+}

@@ -1,0 +1,6 @@
+<div class="card tpl-bullets{{#live}} is-live{{/live}}" data-tpl="bullets">
+  {{#kicker}}<div class="kicker steps-kicker"><span class="bar"></span><span>{{kicker}}</span></div>{{/kicker}}
+  <ul class="bul">
+{{#items}}    <li class="bul-item{{#cls}} {{cls}}{{/cls}}"><span class="bul-dot"></span><span class="bul-text" data-wrap data-fit data-max-lines="2" data-min-size="19">{{{text_html}}}</span></li>
+{{/items}}  </ul>
+</div>

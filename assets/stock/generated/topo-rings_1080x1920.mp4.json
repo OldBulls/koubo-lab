@@ -1,0 +1,24 @@
+{
+  "tags": [
+    "扩散",
+    "影响",
+    "层层递进",
+    "等高线",
+    "波纹",
+    "抽象"
+  ],
+  "title": "等高线扩散 · 波纹底片",
+  "source": "generated",
+  "generator": "koubo.brollgen",
+  "theme": "topo-rings",
+  "width": 1080,
+  "height": 1920,
+  "duration": 10.0,
+  "fps": 30,
+  "loop": true,
+  "generated_at": "2026-11-27T04:05:26+08:00",
+  "field_resolution": [
+    360,
+    640
+  ]
+}

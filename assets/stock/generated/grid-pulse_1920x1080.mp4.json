@@ -1,0 +1,25 @@
+{
+  "tags": [
+    "科技",
+    "数据",
+    "系统",
+    "效率",
+    "网格",
+    "冷色",
+    "抽象"
+  ],
+  "title": "网格脉冲 · 科技底片",
+  "source": "generated",
+  "generator": "koubo.brollgen",
+  "theme": "grid-pulse",
+  "width": 1920,
+  "height": 1080,
+  "duration": 10.0,
+  "fps": 30,
+  "loop": true,
+  "generated_at": "2026-11-27T04:03:59+08:00",
+  "field_resolution": [
+    640,
+    360
+  ]
+}

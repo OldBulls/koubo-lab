@@ -1,0 +1,9 @@
+<div class="card tpl-checklist{{#live}} is-live{{/live}}" data-tpl="checklist">
+  {{#title}}<div class="ck-title" data-wrap data-fit data-max-lines="1" data-min-size="22">{{{title_html}}}</div>{{/title}}
+  <ul class="ck">
+{{#items}}    <li class="ck-item{{#cls}} {{cls}}{{/cls}}">
+      <span class="ck-box" aria-hidden="true"><span class="ck-tick"></span></span>
+      <span class="ck-text" data-wrap data-fit data-max-lines="2" data-min-size="20">{{{text_html}}}</span>
+    </li>
+{{/items}}  </ul>
+</div>

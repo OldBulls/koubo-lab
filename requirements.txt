@@ -1,0 +1,13 @@
+# 核心运行时（版本以本机实测锁定，便于复现）
+edge-tts==7.3.1
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+pillow==13.0.0
+python-multipart==0.0.34
+websocket-client==1.9.2
+requests==2.34.2
+
+# 可选：真人录音转写（ASR）。装到独立 venv 更省事：
+#   python3 -m venv .venv-asr && ./.venv-asr/bin/pip install faster-whisper av
+# faster-whisper>=1.0
+# av>=12.0

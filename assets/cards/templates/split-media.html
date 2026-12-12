@@ -1,0 +1,7 @@
+<div class="card tpl-split-media{{#has_img}} has-img is-{{side}}{{/has_img}}" data-tpl="split-media">
+  {{#has_img}}<div class="sm-media" style="aspect-ratio:{{ratio}}"><img src="{{img}}" alt=""></div>{{/has_img}}
+  <div class="sm-body">
+    <div class="sm-text" data-wrap data-fit data-max-lines="4" data-min-size="26">{{{text_html}}}</div>
+    {{#note}}<div class="sm-note" data-wrap data-fit data-max-lines="2" data-min-size="17">{{{note_html}}}</div>{{/note}}
+  </div>
+</div>

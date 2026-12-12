@@ -1,0 +1,19 @@
+<div class="card tpl-myth" data-tpl="myth">
+  {{#label}}<div class="my-head">
+    <span class="my-chip">{{label}}</span>
+    <span class="my-line" aria-hidden="true"></span>
+  </div>{{/label}}
+  <div class="my-wrong">
+    <span class="my-x" aria-hidden="true">✕</span>
+    <span class="my-wrong-text" data-wrap data-fit data-max-lines="3" data-min-size="24">{{{wrong_html}}}</span>
+  </div>
+  <div class="my-div">
+    <span class="my-div-line" aria-hidden="true"></span>
+    <span class="my-div-chip">{{right_label}}</span>
+    <span class="my-div-line" aria-hidden="true"></span>
+  </div>
+  <div class="my-right">
+    <span class="my-check" aria-hidden="true">✓</span>
+    <span class="my-right-text" data-wrap data-fit data-max-lines="3" data-min-size="25">{{{right_html}}}</span>
+  </div>
+</div>

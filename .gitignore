@@ -1,0 +1,35 @@
+.venv/
+.probe/
+projects/
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+.venv-asr/
+models/
+*.lock
+assets/stock/**/*.mp4
+assets/stock/**/*.mov
+assets/stock/**/*.jpg
+assets/stock/**/*.jpeg
+assets/stock/**/*.png
+assets/stock/**/*.webp
+assets/.cache/
+projects/*/.cache/
+
+# Remotion 可选引擎（remotion/README.md）
+remotion/.cache/
+remotion/out/
+remotion/public/fonts
+remotion/.remotion/
+!remotion/package-lock.json
+# BGM 由使用者自备或 bgmgen 生成，不进仓库
+assets/bgm/
+# Python 缓存与虚拟环境
+__pycache__/
+*.pyc
+.venv*/
+# 渲染产物
+docs/artifact/
+remotion/out/
+.probe/

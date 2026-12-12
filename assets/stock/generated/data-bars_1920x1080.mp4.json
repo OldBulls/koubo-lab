@@ -1,0 +1,25 @@
+{
+  "tags": [
+    "业绩",
+    "对比",
+    "库存",
+    "增长",
+    "数据",
+    "图表",
+    "抽象"
+  ],
+  "title": "柱状增长 · 数据底片",
+  "source": "generated",
+  "generator": "koubo.brollgen",
+  "theme": "data-bars",
+  "width": 1920,
+  "height": 1080,
+  "duration": 10.0,
+  "fps": 30,
+  "loop": true,
+  "generated_at": "2026-11-27T04:05:16+08:00",
+  "field_resolution": [
+    640,
+    360
+  ]
+}

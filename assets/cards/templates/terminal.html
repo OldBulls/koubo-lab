@@ -1,0 +1,9 @@
+<div class="card tpl-terminal" data-tpl="terminal">
+  <div class="term-bar">
+    <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+    <span class="term-title">{{title}}</span>
+  </div>
+  <div class="term-body">
+{{#lines}}    <div class="term-line {{kind}}">{{#prompt}}<span class="term-prompt">{{prompt}}</span>{{/prompt}}<span class="term-text" data-fit data-min-size="17">{{{text_html}}}</span></div>
+{{/lines}}  </div>
+</div>

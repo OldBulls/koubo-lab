@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>口播工坊 · Koubo Studio</title>
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="shell">
+  <!-- ── 左：项目列表 ─────────────────────────────────────────── -->
+  <aside class="rail">
+    <header class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div class="brand-text">
+        <h1>口播工坊</h1>
+        <p>Koubo Studio · 本地工作台</p>
+      </div>
+    </header>
+
+    <button id="btn-new" class="btn btn-new" type="button">
+      <span class="btn-plus" aria-hidden="true">+</span> 新建口播
+    </button>
+
+    <div class="rail-label">
+      <span>项目</span>
+      <span id="project-count" class="rail-count">0</span>
+    </div>
+    <div id="project-list" class="project-list" role="listbox" aria-label="项目列表">
+      <div class="rail-loading">读取中…</div>
+    </div>
+
+    <footer class="rail-foot">
+      <div id="health" class="health">
+        <span class="health-row"><span class="dot dot-idle"></span> 环境检测中</span>
+      </div>
+    </footer>
+  </aside>
+
+  <!-- ── 中：文稿编辑 ─────────────────────────────────────────── -->
+  <main class="workspace" id="workspace">
+    <div class="workspace-empty" id="empty-editor">
+      <div class="empty-card">
+        <span class="empty-eyebrow">Koubo Studio</span>
+        <h2>一屏之内，写完就出片</h2>
+        <p>左边新建一条口播：写稿 → 选音色试听 → 一键出片。配音、字幕、画面、封面、发布文案都交给流水线。</p>
+        <button class="btn btn-primary" id="btn-new-empty" type="button">新建第一条口播</button>
+        <ul class="empty-points">
+          <li><span>01</span> 写稿，自动保存</li>
+          <li><span>02</span> 试听音色，挑语速</li>
+          <li><span>03</span> 出片后直接拿发布文案</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="editor" id="editor" hidden>
+      <header class="editor-head">
+        <input id="inp-title" class="title-input" type="text" maxlength="80"
+               placeholder="给这条口播起个标题" aria-label="标题" autocomplete="off" spellcheck="false">
+        <span id="save-state" class="save-state" aria-live="polite">已保存</span>
+      </header>
+
+      <div class="meta-bar">
+        <label class="field field-style">
+          <span class="field-label">风格</span>
+          <span class="style-swatch" id="style-swatch" aria-hidden="true"></span>
+          <select id="sel-style" aria-label="风格"></select>
+        </label>
+        <label class="field">
+          <span class="field-label">平台</span>
+          <select id="sel-platform" aria-label="平台"></select>
+        </label>
+        <label class="field field-voice">
+          <span class="field-label">音色</span>
+          <select id="sel-voice" aria-label="音色"></select>
+        </label>
+        <label class="field field-rate">
+          <span class="field-label">语速</span>
+          <select id="sel-rate" aria-label="语速"></select>
+        </label>
+        <label class="field field-rec">
+          <span class="field-label">本地录音（可选）</span>
+          <input id="inp-rec" type="text" spellcheck="false" placeholder="如 ~/Desktop/rec.m4a，留空则用 TTS 配音" />
+        </label>
+        <button id="btn-preview" class="btn btn-ghost btn-preview" type="button">
+          <span class="preview-icon" aria-hidden="true"></span> 试听
+        </button>
+      </div>
+
+      <div class="preview-row" id="preview-row" hidden>
+        <span class="preview-tag">试听</span>
+        <audio id="preview-audio" controls preload="none"></audio>
+        <span class="preview-name" id="preview-name"></span>
+        <button class="link-btn" id="btn-preview-close" type="button">收起</button>
+      </div>
+
+      <textarea id="inp-script" class="script" spellcheck="false"
+        placeholder="在这里写口播稿。&#10;&#10;建议：开头 3 秒抛钩子，中间一句一个意思，结尾给一句明确的 CTA。分句用句号/问号/感叹号即可，流水线会按标点断句做字幕。"></textarea>
+
+      <footer class="editor-foot">
+        <div class="editor-stats">
+          <span><b id="stat-chars">0</b> 字</span>
+          <span class="stat-sep"></span>
+          <span>预计 <b id="stat-dur">0 秒</b></span>
+          <span class="stat-sep"></span>
+          <span id="stat-sentences">0 句</span>
+        </div>
+        <div class="editor-hint"><kbd>⌘</kbd><kbd>↵</kbd> 出片 · 改动自动保存</div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- ── 右：渲染与产物 ───────────────────────────────────────── -->
+  <section class="panel" aria-label="渲染与产物">
+    <header class="panel-head">
+      <div class="panel-title">
+        <h2>出片</h2>
+        <p id="panel-sub">未选择项目</p>
+      </div>
+      <span id="conn-pill" class="pill pill-idle" title="事件流状态">未连接</span>
+    </header>
+
+    <div class="panel-body" id="panel-body">
+      <div class="panel-empty" id="panel-empty" hidden>
+        <div>
+          <span class="empty-mark" aria-hidden="true"></span>
+          <p>还没有选中项目。左侧新建一条口播，<br>出片进度、日志和产物会出现在这里。</p>
+        </div>
+      </div>
+
+      <div class="run-card" id="run-card">
+        <div class="run-top">
+          <div class="status-line">
+            <span id="status-dot" class="status-dot"></span>
+            <span id="status-text" class="status-text">等待出片</span>
+            <span id="status-job" class="status-job"></span>
+          </div>
+          <label class="field field-from">
+            <span class="field-label">起点</span>
+            <select id="sel-from" aria-label="从哪个阶段开始">
+              <option value="all">全部阶段</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="progress" role="progressbar" aria-label="渲染进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="progress-pct" class="mono">0%</span>
+          <span id="progress-stage">—</span>
+        </div>
+
+        <div class="stage-rail" id="stage-rail"></div>
+
+        <div class="run-actions">
+          <button id="btn-run" class="btn btn-primary btn-run" type="button" disabled>一键出片</button>
+          <button id="btn-stop" class="btn btn-danger btn-stop" type="button" hidden>停止</button>
+        </div>
+        <div id="error-box" class="error-box" hidden>
+          <span class="error-title">渲染失败</span>
+          <p id="error-text"></p>
+        </div>
+        <div id="notice-box" class="notice-box" hidden>
+          <span class="notice-title">其他入口正在渲染</span>
+          <p id="notice-text"></p>
+        </div>
+      </div>
+
+      <section class="log-section">
+        <div class="section-head">
+          <h3>实时日志 <span id="log-count" class="section-count">0</span></h3>
+          <button class="link-btn" id="btn-clear-log" type="button">清屏</button>
+        </div>
+        <ol class="log-list" id="log-list" aria-live="polite"></ol>
+        <div class="log-empty" id="log-empty">出片后，每个阶段的事件会实时流到这里。</div>
+      </section>
+
+      <section class="artifacts-section">
+        <div class="section-head">
+          <h3>产物</h3>
+          <button class="link-btn" id="btn-refresh" type="button">刷新</button>
+        </div>
+        <div class="artifacts-body" id="artifacts-body"></div>
+      </section>
+    </div>
+  </section>
+</div>
+
+<div id="toast-layer" class="toast-layer" aria-live="polite" aria-atomic="false"></div>
+<script src="/static/app.js" defer></script>
+</body>
+</html>

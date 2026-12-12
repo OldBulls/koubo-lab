@@ -1,0 +1,12 @@
+<div class="card tpl-steps{{#live}} is-live{{/live}}" data-tpl="steps">
+  {{#kicker}}<div class="kicker steps-kicker"><span class="bar"></span><span>{{kicker}}</span></div>{{/kicker}}
+  <ol class="steps">
+{{#items}}    <li class="step{{#cls}} {{cls}}{{/cls}}">
+      <span class="step-rail">
+        <span class="step-no">{{no}}</span>
+        {{#line}}<span class="step-line" aria-hidden="true"></span>{{/line}}
+      </span>
+      <span class="step-text" data-wrap data-fit data-max-lines="2" data-min-em="0.72">{{{text_html}}}</span>
+    </li>
+{{/items}}  </ol>
+</div>

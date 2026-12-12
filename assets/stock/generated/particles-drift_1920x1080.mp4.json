@@ -1,0 +1,24 @@
+{
+  "tags": [
+    "氛围",
+    "呼吸",
+    "梦境",
+    "情绪",
+    "粒子",
+    "抽象"
+  ],
+  "title": "粒子漂移 · 氛围底片",
+  "source": "generated",
+  "generator": "koubo.brollgen",
+  "theme": "particles-drift",
+  "width": 1920,
+  "height": 1080,
+  "duration": 10.0,
+  "fps": 30,
+  "loop": true,
+  "generated_at": "2026-11-27T04:04:44+08:00",
+  "field_resolution": [
+    640,
+    360
+  ]
+}

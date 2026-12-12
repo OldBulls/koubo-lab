@@ -1,0 +1,15 @@
+<div class="card tpl-stat-pair" data-tpl="stat-pair">
+  <div class="sp-row sp-before">
+    <span class="sp-tag">{{{before.label_html}}}</span>
+    <span class="sp-num" data-fit data-min-size="40"><span class="sp-val">{{{before.num_html}}}</span>{{#before.unit}}<span class="sp-unit">{{before.unit}}</span>{{/before.unit}}</span>
+  </div>
+  <div class="sp-mid" aria-hidden="true">
+    <span class="sp-arrow"></span>
+    {{#delta}}<span class="sp-delta">{{delta}}</span>{{/delta}}
+  </div>
+  <div class="sp-row sp-after">
+    <span class="sp-tag">{{{after.label_html}}}</span>
+    <span class="sp-num" data-fit data-min-size="40"><span class="sp-val">{{{after.num_html}}}</span>{{#after.unit}}<span class="sp-unit">{{after.unit}}</span>{{/after.unit}}</span>
+  </div>
+  {{#note}}<div class="sp-note">{{note}}</div>{{/note}}
+</div>

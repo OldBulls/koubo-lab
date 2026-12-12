@@ -1,0 +1,66 @@
+/* ==========================================================================
+   口播工坊 · Remotion 连续动效钩子   remotion/src/motion.css
+   --------------------------------------------------------------------------
+   这个文件**不重新设计任何视觉**：它只把 cards.css 里"有/无"的离散态
+   （.is-on::before 的高亮条、.fl-node 的强调底）换成"浓度"变量 --hl，
+   好让 Remotion 每帧给一个连续值。几何 / 颜色 / 圆角全部逐字复制自
+   assets/cards/cards.css（动效中间态那一段），改了那边记得同步这里。
+
+   为什么必须重抄一遍几何：cards.css 的 .is-on::before 只在"当前条"存在，
+   class 一翻就从无到有 —— 那就是硬切。这里让每一条都有同一个盒子，
+   只插值 opacity，于是"点亮"可以淡入，"被顶掉"可以淡出。
+   ========================================================================== */
+
+/* ---- 逐条点亮：高亮条（steps / bullets / timeline） ---- */
+.card.is-live .step[data-hl]::before,
+.card.is-live .bul-item[data-hl]::before,
+.card.is-live .tl-item[data-hl]::before,
+.card.is-live .step.is-on::before,
+.card.is-live .bul-item.is-on::before,
+.card.is-live .tl-item.is-on::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--s) * -11px);
+  bottom: calc(var(--s) * -11px);
+  left: calc(var(--s) * -16px);
+  right: calc(var(--s) * -12px);
+  border-radius: calc(var(--s) * 14px);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+  opacity: var(--hl, 0);
+}
+
+/* ---- 逐条点亮：flow 节点（它不是 ::before 高亮条，而是整块变色） ---- */
+.card.is-live .fl-node[data-hl] { position: relative; }
+.card.is-live .fl-node[data-hl]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  opacity: calc(var(--hl, 0) * 0.22);
+  pointer-events: none;
+}
+
+/* ---- proscons：条目自带的背景条同样用浓度，避免"啪"地出现 ---- */
+.card.is-live .pc-item[data-hl] { position: relative; }
+.card.is-live .pc-item[data-hl]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--s) * 8px);
+  background: var(--accent);
+  opacity: calc(var(--hl, 0) * 0.22);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 数字滚动：cu-live 由 JS 每帧写 textContent，这里只锁死"等宽"，不许槽位抖 */
+.cu-live,
+.cu-ghost,
+.m-num,
+.stat-value .num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}

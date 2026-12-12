@@ -1,0 +1,9 @@
+<div class="card tpl-stat" data-tpl="stat" data-count="{{count}}">
+  <div class="stat-row">
+{{#items}}    <div class="stat-item">
+      <div class="stat-value" data-fit data-min-size="40"><span class="num">{{{num_html}}}</span>{{#unit}}<span class="unit">{{unit}}</span>{{/unit}}</div>
+      <div class="stat-label" data-wrap data-fit data-max-lines="2" data-min-size="17">{{{label_html}}}</div>
+    </div>
+{{/items}}  </div>
+  {{#note}}<div class="foot">{{note}}</div>{{/note}}
+</div>

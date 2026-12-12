@@ -1,0 +1,10 @@
+<div class="card tpl-flow{{#is_v}} is-v{{/is_v}}{{#live}} is-live{{/live}}" data-tpl="flow" data-count="{{count}}">
+  {{#kicker}}<div class="kicker fl-kicker"><span class="bar"></span><span>{{kicker}}</span></div>{{/kicker}}
+  <div class="fl">
+{{#items}}    <div class="fl-node{{#cls}} {{cls}}{{/cls}}">
+      <span class="fl-no" aria-hidden="true">{{no}}</span>
+      <span class="fl-text" data-wrap data-fit data-max-lines="2" data-min-em="0.66">{{{text_html}}}</span>
+    </div>
+{{#arrow}}    <div class="fl-arrow{{#cls}} {{cls}}{{/cls}}" aria-hidden="true"><span></span></div>
+{{/arrow}}{{/items}}  </div>
+</div>

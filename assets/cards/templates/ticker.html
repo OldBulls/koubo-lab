@@ -1,0 +1,14 @@
+<div class="card tpl-ticker" data-tpl="ticker" data-count="{{count}}" style="--tick:{{tick}}">
+  <div class="tk-row tk-solid" aria-hidden="true">
+    <div class="tk-track">
+{{#items}}      <span class="tk-word">{{text}}</span><span class="tk-sep">/</span>
+{{/items}}{{#items}}      <span class="tk-word">{{text}}</span><span class="tk-sep">/</span>
+{{/items}}    </div>
+  </div>
+  <div class="tk-row tk-ghost" aria-hidden="true">
+    <div class="tk-track">
+{{#items}}      <span class="tk-word">{{text}}</span><span class="tk-sep">·</span>
+{{/items}}{{#items}}      <span class="tk-word">{{text}}</span><span class="tk-sep">·</span>
+{{/items}}    </div>
+  </div>
+</div>

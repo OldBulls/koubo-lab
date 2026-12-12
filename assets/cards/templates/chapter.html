@@ -1,0 +1,11 @@
+<div class="card bare tpl-chapter" data-tpl="chapter">
+  <div class="ch-bg" aria-hidden="true"><span>{{no_bg}}</span></div>
+  {{#label}}<div class="ch-top">
+    <span class="ch-label">{{label}}</span>
+    <span class="ch-topline" aria-hidden="true"></span>
+    {{#count}}<span class="ch-count">{{count}}</span>{{/count}}
+  </div>{{/label}}
+  <h2 class="ch-title" data-wrap data-fit data-max-lines="2" data-min-size="28">{{{title_html}}}</h2>
+  <div class="ch-rule" aria-hidden="true"></div>
+  {{#sub}}<div class="ch-sub" data-wrap data-fit data-max-lines="2" data-min-size="17">{{{sub_html}}}</div>{{/sub}}
+</div>

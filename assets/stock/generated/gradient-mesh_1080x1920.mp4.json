@@ -1,0 +1,24 @@
+{
+  "tags": [
+    "高级",
+    "品牌",
+    "情绪",
+    "质感",
+    "色块",
+    "抽象"
+  ],
+  "title": "流体色块 · 品牌底片",
+  "source": "generated",
+  "generator": "koubo.brollgen",
+  "theme": "gradient-mesh",
+  "width": 1080,
+  "height": 1920,
+  "duration": 10.0,
+  "fps": 30,
+  "loop": true,
+  "generated_at": "2026-11-27T04:04:52+08:00",
+  "field_resolution": [
+    270,
+    480
+  ]
+}
